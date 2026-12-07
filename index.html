@@ -1,24 +1,32 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
     <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
         <!--Document title-->
         <title>naequarwe.glitchout.io/Index.html</title>
-        <link rel="stylesheet" href="CSS/Loader.css">
+        
         <style>
             * {
                 box-sizing: border-box;
             }
         </style>
-    </head>
-    <body onload="myFunction()">
+        <link rel="stylesheet" href="CSS/Loader.css">
+    <link rel="stylesheet" href="CSS/website/Layout.css" type="text/css">
+    <link rel="stylesheet" type="text/css" href="CSS/Glitch.css">
+    <link rel="stylesheet" href="CSS/button.css">
+    <link rel="stylesheet" href="CSS/Font.css">
+    <noscript><style>#loader { display: none; } #myDiv { display: block; }</style></noscript>
+</head>
+    <body>
 
         <div id="loader"></div>
 
         <!--CSS external file caller-->
-        <link rel="stylesheet" href="CSS/website/Layout.css" type="text/css">
-        <link rel="stylesheet" type="text/css" href="CSS/Glitch.css">
-        <link rel="stylesheet" href="CSS/button.css">
-        <link rel="stylesheet" href="CSS/Font.css">
+        
+        
+        
+        
 
         <div id="myDiv">
         <div class="header">
@@ -36,7 +44,7 @@
         <div class="topnav">
             <a class="topnav disable">Home</a>
             <a href="Case studies/Home.html">Case Studies</a>
-            <a href="https://www.youtube.com/channel/UCnp1-8XsthQOsAcaMKMJ4Zg" target="_blank" rel="noreferrer nopener">Youtube</a>
+            <a href="https://www.youtube.com/channel/UCnp1-8XsthQOsAcaMKMJ4Zg" target="_blank" rel="noopener noreferrer">Youtube</a>
             <a href="https://github.com/Naequarwe">Github</a>
             <a href="https://glitchout-co.github.io/cardhub.github.io/" style="float: right;">Card Hub</a>
             <a href="Contact_us.html" style="float: right;">Contact Us</a>
@@ -48,7 +56,7 @@
                     <h2 style="font-family: AVP;font-size: 200%; color: #8a0303;">YouTube</h2>
                     <h5>the channel of VulasPark</h5>
                     <div class="fakeimg imga"></div>
-                    <a href="https://www.youtube.com/channel/UCnp1-8XsthQOsAcaMKMJ4Zg" target="_blank" rel="noreferrer nopener" style="color: #000000"><b>Youtube</b></a>
+                    <a href="https://www.youtube.com/channel/UCnp1-8XsthQOsAcaMKMJ4Zg" target="_blank" rel="noopener noreferrer" style="color: #000000"><b>Youtube</b></a>
                     <p style="color: #FFFF00;">
                         he mainly does EDM Music any who sub get known as Serpents.
                         <br>
@@ -83,16 +91,16 @@
                     <h3 style="color: #8a0303; font-family: AVP;">Top Articles</h3>
                     <p>
                         <a href="Case studies/Cases/Tezla_Park.html" class="button button1" style="text-decoration: none;">Tezla Park</a>
-                        <a href="Case studies/Cases/Vulas_Park.html" Class="button button1" style="text-decoration: none;">Vulas Park</a>
+                        <a href="Case studies/Cases/Vulas_Park.html" class="button button1" style="text-decoration: none;">Vulas Park</a>
                         <a href="Case studies/Cases/Dragonborn.html" class="button button1" style="text-decoration: none;">Dragonborn</a>
                     </p>
                 </div>
                 <div class="card">
                     <h3 style="color: #8a0303; font-family: AVP;">check out these links:</h3>
                     <p>
-                        <a href="https://www.youtube.com/channel/UC2mFMmXaTZ_q55u4Sd8vT5Q" target="_blank" rel="noreferrer nopener" class="button Youtube" style="text-decoration: none;">Youtube</a>
-                        <a href="https://www.instagram.com/vulaspark/" target="_blank" rel="noreferrer nopener" class="button Instagram" style="text-decoration: none;">Instagram</a>
-                        <a href="https://www.twitch.tv/vulaspark" target="_blank" rel="noreferrer nopener" class="button Twitch" style="text-decoration: none;">Twitch</a>
+                        <a href="https://www.youtube.com/channel/UC2mFMmXaTZ_q55u4Sd8vT5Q" target="_blank" rel="noopener noreferrer" class="button Youtube" style="text-decoration: none;">Youtube</a>
+                        <a href="https://www.instagram.com/vulaspark/" target="_blank" rel="noopener noreferrer" class="button Instagram" style="text-decoration: none;">Instagram</a>
+                        <a href="https://www.twitch.tv/vulaspark" target="_blank" rel="noopener noreferrer" class="button Twitch" style="text-decoration: none;">Twitch</a>
                     </p>
                 </div>
             </div>
@@ -102,26 +110,15 @@
                 This site was made and is managed by <a href="https://github.com/Glitchout-Co" style="color: #ff0000;"><b>GlitchOut Co. &reg;</b></a> 
                 and hosted by <a href="https://github.com/home" style="color: #ff0000;"><b>Github&trade;</b></a>
 
+            </p>
                 <div style="float: left; color: #ff0000;">
-                    Some credit to <a href="https://medium.com/@svinkle/publish-and-share-your-own-website-for-free-with-github-2eff049a1cb5" target="_blank" rel="noreferrer nopener" style="color: #ff0000;">
+                    Some credit to <a href="https://medium.com/@svinkle/publish-and-share-your-own-website-for-free-with-github-2eff049a1cb5" target="_blank" rel="noopener noreferrer" style="color: #ff0000;">
                     svinkle &reg;</a> for their medium page that showed me how to host using github.
                 </div>
-            </p>
         </div>
         </div>
     
-        <script>
-            var myVar;
-            
-            function myFunction() {
-              myVar = setTimeout(showPage, 3000);
-            }
-            
-            function showPage() {
-              document.getElementById("loader").style.display = "none";
-              document.getElementById("myDiv").style.display = "block";
-            }
-            </script>
+        <script src="JS/page-loader.js"></script>
 
     </body>
 </html>

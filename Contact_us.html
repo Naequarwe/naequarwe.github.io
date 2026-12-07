@@ -1,16 +1,25 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Contact Us</title>
-  <link rel="stylesheet" href="CSS/Loader.css">
   
-    <body onload="myFunction()">
+  
+        <link rel="stylesheet" href="CSS/Loader.css">
+    <link rel="stylesheet" href="CSS/website/Layout.css" type="text/css">
+    <link rel="stylesheet" href="CSS/Glitch.css">
+    <link rel="stylesheet" href="CSS/Font.css" type="text/css">
+    <noscript><style>#loader { display: none; } #myDiv { display: block; }</style></noscript>
+</head>
+  <body>
 
       <div id="loader"></div>
 
 
-        <link rel="stylesheet" href="CSS/website/Layout.css" type="text/css">
-        <link rel="stylesheet" href="CSS/Glitch.css">
-        <link fel="stylesheet" href="CSS/Font.css" type="text/css">
+        
+        
+        
 
       <div id="myDiv">
         <div class="header">
@@ -21,7 +30,7 @@
       
 
         <div class="topnav">
-          <a href="Index.html">Home</a>
+          <a href="index.html">Home</a>
           <a href="Case studies/Home.html">Case Studies</a>
           <a href="https://www.youtube.com/channel/UCnp1-8XsthQOsAcaMKMJ4Zg">Youtube</a>
           <a class="topnav disable" style="float: right;">Contact Us</a>
@@ -32,17 +41,6 @@
         </p>
       </div>
       
-      <script>
-        var myVar;
-        
-        function myFunction() {
-          myVar = setTimeout(showPage, 3000);
-        }
-        
-        function showPage() {
-          document.getElementById("loader").style.display = "none";
-          document.getElementById("myDiv").style.display = "block";
-        }
-        </script>
+      <script src="JS/page-loader.js"></script>
     </body>
 </html>

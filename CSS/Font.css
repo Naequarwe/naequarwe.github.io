@@ -1,11 +1,11 @@
 @font-face {
     font-family: AVP;
-    src: url(font/AVP.ttf)
+    src: url(font/AVP.ttf);
   }
 
 @font-face {
     font-family: Covert Ops;
-    src: url(font/covertops.ttf)
+    src: url(font/covertops.ttf);
   }
 
   .AVP {

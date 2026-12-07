@@ -1,24 +1,34 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Case Study 1: Vulas Park</title>
-	<link rel="stylesheet" href="CSS/Loader.css">
+	
 	<style>
 		* {
     		box-sizing: border-box;
   		}
 	</style>
+    <link rel="stylesheet" href="CSS/Loader.css">
+    <link rel="stylesheet" type="text/css"	href="CSS/Glitch.css">
+    <link rel="stylesheet" type="text/css" href="CSS/Layout (cases).css">
+    <link rel="stylesheet" href="CSS/button.css">
+    <link rel="stylesheet" href="CSS/Font.css">
+    <link rel="stylesheet" href="CSS/table.css">
+    <link rel="stylesheet" href="CSS/small_Glitch.css">
+    <noscript><style>#loader { display: none; } #myDiv { display: block; }</style></noscript>
 </head>
-<body onload="myFunction()">
+<body>
 
 	<div id="loader"></div>
 
-	<link rel="stylesheet" type="text/css"	href="CSS/Glitch.css">
-	<link rel="stylesheet" type="text/css" href="CSS/Layout (cases).css">
-	<link rel="stylesheet" href="CSS/button.css">
-	<link rel="stylesheet" href="CSS/Font.css">
-	<link rel="stylesheet" href="CSS/table.css">
-	<link rel="stylesheet" href="CSS/small_Glitch.css">
+	
+	
+	
+	
+	
+	
 	
 	
 	<div class="header">
@@ -26,7 +36,7 @@
 			<h1>Case_studies</h1>
 		</div>
 		<h4 style="text-align: right;">
-			<a href="https://naequarwe.github.io/index.html" style="text-decoration: none; color: #39ff14; border: 3px solid #ffffff; padding: 5px;">
+			<a href="../../index.html" style="text-decoration: none; color: #39ff14; border: 3px solid #ffffff; padding: 5px;">
 				<img src="CSS/images/Knight's Templar Insignia.jpg" alt="Cross" style="height: 15px; width: 15px; border: 1px dotted #39ff14;">
 				GlitchOut
 			</a>
@@ -40,9 +50,9 @@
 			<div class="glitcha" data-text="V" style="text-align: center; font-family: covert_ops;">V</div>
 		</button>	
 		<div class="dropdown-content">
-			<a href="https://naequarwe.github.io/index.html">Homepage</a>
-			<a href="https://www.youtube.com/channel/UCnp1-8XsthQOsAcaMKMJ4Zg" target="_blank" rel="noreferrer noopener">Youtube Channel</a>
-			<a href="https://naequarwe.github.io/Contact_us.html">Contact Us</a>
+			<a href="../../index.html">Homepage</a>
+			<a href="https://www.youtube.com/channel/UCnp1-8XsthQOsAcaMKMJ4Zg" target="_blank" rel="noopener noreferrer">Youtube Channel</a>
+			<a href="../../Contact_us.html">Contact Us</a>
 		</div>
 	</div>
 
@@ -52,7 +62,7 @@
 		<a href="Dimension_Matriarch.html">Case Study #3</a>
 		<a href="Dragonborn.html">Case Study #4</a>
 		<a href="Major_Lucky.html">Case Study #5</a>
-		<a href="https://naequarwe.github.io/Case%20studies/Home.html" style="float: right;">Home</a>
+		<a href="../Home.html" style="float: right;">Home</a>
 	</div>
 
 		<h2 style="Color:#8a0303; font-size:200%; text-align: center;">Case Study #<i>1</i>: Vulas Park</h2>
@@ -64,8 +74,8 @@
 
 			<div class="column middle">
 				<h3 style="color: #ffffff; font-family: AVP;">No image found</h3>
-				<ol Style="font-family: Covert_Ops;">
-					<li><i>NAME: Vulas Park<o></o></li>
+				<ol Style="font-family: covert_ops;">
+					<li><i>NAME: Vulas Park</i></li>
 					<li><i>SEX: male</i></li>
 					<li><i>AGE: unknown</i></li>
 					<li><i>HEIGHT: unknown</i></li>
@@ -87,6 +97,7 @@
 				
 				<p>
 					The following items are what we have found are his abilities (the bolded powers are his most powerful):
+</p>
 					<ol style="color:#ffffff;">
 						<li>Blood Magic</li>
 						<li><b>Shadow Magic</b></li>
@@ -100,12 +111,12 @@
 				<div style="color: #7df9ff;">
 					The last one has caught our attention the most.
 				</div>
-				</p>
 
 				<h3 style="color:#8a0303; font-family: AVP; font-size:200%; text-align: center;">Skills</h3>
 
 				<p>
 					Some skills we have found are:
+</p>
 					<ol>
 						<li>Agility</li>
 						<li>Mobility</li>
@@ -117,15 +128,13 @@
 						we are only just scratching the surface here.
 						here is a video from the body cam:
 					</div>
-				</p>
 				<div style="font-family: AVP;" class="glitch" data-text="Video_Corrupted">
 					No_Video_available 
 				</div>
 
 				<h3 style="color:#8a0303; font-family:AVP; font-size:200%; text-align: center;">Strength and weaknesses</h3>
 
-				<p>
-					<table style=" width: 50%;">
+				<table style=" width: 50%;">
 						<tr>
 							<th>Strength</th>
 							<th>Weaknesses</th>
@@ -147,7 +156,6 @@
 							<td>Magic</td>
 						</tr>
 					</table>
-				</p>
 			</div>
 
 			<div class="column side">
@@ -165,18 +173,7 @@
 	</div>
 </div>
 
-	<script>
-		var myVar;
-		
-		function myFunction() {
-		  myVar = setTimeout(showPage, 3000);
-		}
-		
-		function showPage() {
-		  document.getElementById("loader").style.display = "none";
-		  document.getElementById("myDiv").style.display = "block";
-		}
-		</script>
+	<script src="../../JS/page-loader.js"></script>
 
 </body>
 </html>

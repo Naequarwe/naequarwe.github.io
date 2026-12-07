@@ -5,7 +5,7 @@ body {
   background-size: cover;
   padding: 10px;
 }
-body h2, h3 {
+body h2, body h3 {
   text-align: center;
 }
   /* Header */
@@ -49,7 +49,7 @@ body h2, h3 {
   .footer {
     padding: 20px;
     text-align: center;
-    background-image: url('C:/Users/aharo/Dropbox/My PC (NewStart)/Documents/Glitchout.com/CSS/website/images/header.jpg');
+    background-image: url('images/header.jpg');
     margin-top: 20px;
     }
   .card {
@@ -77,3 +77,9 @@ body h2, h3 {
   padding: 50px;
 } 
 
+
+/* Mobile-only safeguards: retain the original desktop design. */
+@media screen and (max-width: 700px) {
+  .card, .box, .boxa { width: 100%; max-width: 100%; box-sizing: border-box; }
+  .topnav a { float: none; }
+}

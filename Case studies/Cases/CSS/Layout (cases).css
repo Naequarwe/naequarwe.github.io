@@ -9,10 +9,10 @@ body {
   body p {
       color: #7df9ff;
   }
-  body ol, dl {
+  body ol, body dl {
         color:#ffffff;
   }
-  body h2, h3 {
+  body h2, body h3 {
     text-align: center;
   }
 
@@ -110,7 +110,8 @@ body {
     background-color: #333333;
   }
   
-  .dropdown:hover .dropdown-content {
+  .dropdown:hover .dropdown-content,
+  .dropdown:focus-within .dropdown-content {
     display: block;
   }
 
@@ -164,3 +165,14 @@ body {
     .footer h5 {
         color: #ff0000;
     }
+/* Mobile-only improvements; desktop floats and spacing remain unchanged. */
+@media screen and (max-width: 700px) {
+  .column.side { display: none; }
+  .column.middle { float: none; width: 100%; max-width: 100%; margin: 0; box-sizing: border-box; }
+  .topnav a { float: none !important; }
+  .dropdown { float: none !important; }
+  .item { width: 100%; max-width: 100%; float: none; }
+  .item img, .column.middle img { max-width: 100%; height: auto; }
+  .glitch { width: 100%; max-width: 100%; font-size: clamp(24px, 8vw, 50px); }
+  table { max-width: 100%; }
+}

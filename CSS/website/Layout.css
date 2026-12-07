@@ -135,3 +135,10 @@ margin-top: 20px;
     width: 100%;
   }
 }
+
+/* Small-screen protections, keeping the same desktop layout. */
+@media screen and (max-width: 600px) {
+  .glitch { width: 100%; max-width: 100%; font-size: clamp(24px, 8vw, 50px); }
+  .fakeimg { max-width: 100%; }
+  .topnav a { float: none !important; }
+}

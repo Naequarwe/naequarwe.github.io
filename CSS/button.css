@@ -56,3 +56,5 @@
 		opacity: 0.6;
 		cursor: not-allowed;
 	}
+/* Allow buttons to fit narrower screens without changing desktop size. */
+.button { max-width: 100%; }
