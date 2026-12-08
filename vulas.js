@@ -66,31 +66,39 @@
       'REQUESTING ENTITY RECORD / 001...',
       'RECORD DATA CORRUPTION…',
       'ATTEMPTING LOAD IN SAFE MODE…',
+      'SAFE MODE SUCCESSFUL…',
       'CHARACTER ENCODING MISMATCH // '+garble(8)+'...',
       'RECOVERING DATA...'
     ];
     for(let step=0;step<cmds.length;step++){
       if(runId!==sequence)return;
       const cmd=cmds[step];
-      // A short malfunction at the corruption warning, then a steadier safe-mode recovery.
+      // The first four messages are all damaged. Safe mode restores a stable
+      // display; the encoding mismatch that follows is informational, not another failure.
       if(step===2){
-        overlay.classList.remove('v-boot-safe');
         overlay.classList.add('v-boot-error');
         signalBurst();
       }else if(step===3){
+        signalBurst();
+      }else if(step===4){
         overlay.classList.remove('v-boot-error');
         overlay.classList.add('v-boot-safe');
-      }else if(step===4){
-        signalBurst(); // The unexpected character set persists even in safe mode.
+        document.body.classList.remove('v-burst');
       }
-      const div=document.createElement('div');lines.append(div);
+      const div=document.createElement('div');
+      if(step<4)div.classList.add('v-boot-glitched-line');
       if(step===2)div.classList.add('v-boot-corruption-line');
+      const visible=document.createElement('span');
+      visible.className='v-terminal-text';
+      div.appendChild(visible);
+      lines.appendChild(div);
       for(let i=1;i<=cmd.length;i++){
         if(runId!==sequence)return;
-        div.textContent=cmd.slice(0,i);
+        visible.textContent=cmd.slice(0,i);
+        if(step<4)visible.dataset.text=visible.textContent;
         await sleep(13);
       }
-      await sleep(step===2?280:140);
+      await sleep(step===2?280:step===4?260:140);
     }
     await sleep(260);
     if(runId===sequence)closeTerminal();

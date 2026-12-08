@@ -121,3 +121,55 @@
 @media(prefers-reduced-motion:reduce){
   .v-boot.v-boot-error .v-boot-box,.v-boot.v-boot-error .v-boot-static{animation:none!important;transform:none!important}
 }
+
+/* CASE 001: original GlitchOut-style colour tearing on the FIRST FOUR
+ * terminal commands only. A successful safe-mode load stops the distortion. */
+.v-boot .v-terminal-text{
+  display:inline-block;
+  max-width:calc(100% - 22px);
+  position:relative;
+  isolation:isolate;
+  overflow-wrap:anywhere;
+  white-space:pre-wrap;
+  vertical-align:top;
+}
+.v-boot:not(.v-boot-safe) .v-boot-glitched-line .v-terminal-text{
+  color:#bbf9f0;
+  text-shadow:-1px 0 #ff073a,1px 0 #39ff14;
+}
+.v-boot:not(.v-boot-safe) .v-boot-glitched-line .v-terminal-text::before,
+.v-boot:not(.v-boot-safe) .v-boot-glitched-line .v-terminal-text::after{
+  content:attr(data-text);
+  position:absolute;
+  inset:0;
+  opacity:1;
+  pointer-events:none;
+  overflow:hidden;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  color:#071018;
+  z-index:1;
+}
+.v-boot:not(.v-boot-safe) .v-boot-glitched-line .v-terminal-text::before{
+  background:#39ff14;
+  text-shadow:-1px 0 #263dfc;
+  animation:gs-retro-glitch-green 2s infinite linear alternate-reverse;
+}
+.v-boot:not(.v-boot-safe) .v-boot-glitched-line .v-terminal-text::after{
+  background:#ff073a;
+  text-shadow:-1px 0 #1af9d8;
+  animation:gs-retro-glitch-red 2s infinite linear alternate-reverse;
+}
+.v-boot:not(.v-boot-safe) .v-boot-glitched-line:nth-child(odd) .v-terminal-text::before{left:-9px;right:9px;animation-delay:-.5s}
+.v-boot:not(.v-boot-safe) .v-boot-glitched-line:nth-child(odd) .v-terminal-text::after{left:14px;right:-14px;animation-delay:-1.25s}
+.v-boot:not(.v-boot-safe) .v-boot-glitched-line:nth-child(even) .v-terminal-text::before{left:-12px;right:12px;animation-delay:-1.3s}
+.v-boot:not(.v-boot-safe) .v-boot-glitched-line:nth-child(even) .v-terminal-text::after{left:17px;right:-17px;animation-delay:-.4s}
+.v-boot.v-boot-safe .v-boot-glitched-line .v-terminal-text{color:#8fdfcf;text-shadow:none}
+.v-boot.v-boot-safe .v-boot-glitched-line .v-terminal-text::before,
+.v-boot.v-boot-safe .v-boot-glitched-line .v-terminal-text::after{content:none!important;animation:none!important}
+.v-stable .v-boot-glitched-line .v-terminal-text::before,
+.v-stable .v-boot-glitched-line .v-terminal-text::after{content:none!important;animation:none!important}
+@media(prefers-reduced-motion:reduce){
+  .v-boot-glitched-line .v-terminal-text::before,
+  .v-boot-glitched-line .v-terminal-text::after{content:none!important;animation:none!important}
+}
