@@ -39,13 +39,14 @@
     const log=byId('v-log-lines');
     if(!log)return;
     log.replaceChildren();
-    for(const line of ['> OPEN ENTITY / VULAS PARK...','> SOURCE / LEGACY CASE STUDY...','> DECODER STATUS / INCOMPATIBLE ENCODING...','> VERIFIED FRAGMENTS / AVAILABLE...']){
+    for(const line of ['> OPEN ENTITY / VULAS PARK...','> SOURCE / LEGACY CASE STUDY...','> RECOVERY MODE / SAFE LOAD...','> DECODER STATUS / INCOMPATIBLE ENCODING...','> RECOVERED FRAGMENTS / PARTIAL DATA...']){
       const el=document.createElement('div');el.textContent=line;log.append(el);
     }
   }
   function closeTerminal(){
     sequence++;
     overlay.hidden=true;
+    overlay.classList.remove('v-boot-error','v-boot-safe');
     document.body.classList.remove('v-burst');
     writeLog();
     byId('v-replay')?.focus({preventScroll:true});
@@ -54,6 +55,7 @@
     sequence++;
     const runId=sequence;
     lines.replaceChildren();
+    overlay.classList.remove('v-boot-error','v-boot-safe');
     overlay.hidden=false;
     signalBurst();
     const skip=byId('v-boot-skip');
@@ -62,20 +64,33 @@
     const cmds=[
       'ESTABLISHING ISOLATED CASE TERMINAL...',
       'REQUESTING ENTITY RECORD / 001...',
-      'READING LEGACY CASE FRAGMENTS...',
+      'RECORD DATA CORRUPTION…',
+      'ATTEMPTING LOAD IN SAFE MODE…',
       'CHARACTER ENCODING MISMATCH // '+garble(8)+'...',
-      'RECOVERING READABLE DATA...'
+      'RECOVERING DATA...'
     ];
-    for(const cmd of cmds){
+    for(let step=0;step<cmds.length;step++){
       if(runId!==sequence)return;
-      if(cmd.includes('ENCODING')||cmd.includes('ENTITY RECORD'))signalBurst();
+      const cmd=cmds[step];
+      // A short malfunction at the corruption warning, then a steadier safe-mode recovery.
+      if(step===2){
+        overlay.classList.remove('v-boot-safe');
+        overlay.classList.add('v-boot-error');
+        signalBurst();
+      }else if(step===3){
+        overlay.classList.remove('v-boot-error');
+        overlay.classList.add('v-boot-safe');
+      }else if(step===4){
+        signalBurst(); // The unexpected character set persists even in safe mode.
+      }
       const div=document.createElement('div');lines.append(div);
+      if(step===2)div.classList.add('v-boot-corruption-line');
       for(let i=1;i<=cmd.length;i++){
         if(runId!==sequence)return;
         div.textContent=cmd.slice(0,i);
         await sleep(13);
       }
-      await sleep(140);
+      await sleep(step===2?280:140);
     }
     await sleep(260);
     if(runId===sequence)closeTerminal();

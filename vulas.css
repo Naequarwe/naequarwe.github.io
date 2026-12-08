@@ -91,3 +91,33 @@
 @keyframes v-screen-fault{0%,83%,88%,100%{opacity:0;transform:none}84%{opacity:.55;transform:translateX(-5px)}85%{opacity:.32;transform:translateX(6px)}86%,87%{opacity:.2;transform:none}}
 @keyframes v-static{0%,84%,89%,100%{opacity:0;transform:none}85%{opacity:.65;transform:translateY(6px)}86%{opacity:.35;transform:translateY(-6px)}87%,88%{opacity:.2;transform:none}}
 @media(prefers-reduced-motion:reduce){.vulas-body *, .vulas-body *::before,.vulas-body *::after{animation:none!important;transition:none!important}.v-hero::before,.v-boot-static,.v-signal-fault{opacity:0!important}}
+
+/* Vulas only: brief terminal malfunction when the record is found corrupted.
+   Safe mode visibly calms the interface while non-Latin data remains unresolved. */
+.v-boot.v-boot-error .v-boot-box{
+  border-color:#fc517c;
+  box-shadow:0 0 42px #e34a7559,0 0 8px #46d9cc85;
+  animation:v-corruption-jolt .36s steps(1,end) infinite;
+}
+.v-boot.v-boot-error .v-boot-static{
+  animation:v-corruption-scan .31s steps(1,end) infinite;
+  opacity:.5;
+}
+.v-boot .v-boot-corruption-line{color:#ff789a;text-shadow:2px 0 #42e2e0,-2px 0 #f3387a}
+.v-boot.v-boot-safe .v-boot-box{border-color:#5ca8a8;box-shadow:0 0 24px #42ddc129}
+.v-boot.v-boot-safe .v-boot-static{animation:none;opacity:.06}
+.v-boot.v-boot-safe .v-boot-progress span{background:linear-gradient(90deg,#b9528e,#67ded3,#65eece)}
+@keyframes v-corruption-jolt{
+  0%,18%,58%,100%{transform:translate(0,0)}
+  19%,25%{transform:translate(-4px,1px)}
+  26%,35%{transform:translate(5px,-1px)}
+  36%,42%{transform:translate(-2px,0)}
+}
+@keyframes v-corruption-scan{
+  0%,45%,100%{opacity:.4;transform:none}
+  46%,60%{opacity:.7;transform:translateY(-4px)}
+  61%,75%{opacity:.25;transform:translateY(6px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .v-boot.v-boot-error .v-boot-box,.v-boot.v-boot-error .v-boot-static{animation:none!important;transform:none!important}
+}
