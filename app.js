@@ -53,8 +53,8 @@
     const desc=document.createElement('p');desc.textContent=item.summary;article.append(desc);
     const foot=document.createElement('div');foot.className='card-foot';
     const tag=document.createElement('span');tag.className='tag '+item.status;tag.textContent=labelFor(item.status);foot.append(tag);
-    const more=document.createElement('button');more.type='button';more.className='more';more.textContent='OPEN BRIEF ↗';
-    more.addEventListener('click',()=>{showModal(item.name,item.detail,{tags:[item.universe,item.type||'Character',labelFor(item.status)],legacy:item.legacy});log('OPEN '+kind.toUpperCase()+' BRIEF :: '+item.id.toUpperCase()+'...');});
+    const more=document.createElement('button');more.type='button';more.className='more';more.textContent=(kind==='character'&&item.id==='vulas')?'OPEN CASE TERMINAL ↗':'OPEN BRIEF ↗';
+    more.addEventListener('click',()=>{if(kind==='character'&&item.id==='vulas'){window.location.assign('vulas.html');return;}showModal(item.name,item.detail,{tags:[item.universe,item.type||'Character',labelFor(item.status)],legacy:item.legacy});log('OPEN '+kind.toUpperCase()+' BRIEF :: '+item.id.toUpperCase()+'...');});
     foot.append(more);article.append(foot);return article;
   }
   function setupDirectory(kind) {
@@ -82,7 +82,7 @@
   function displayQuickResults(query){const container=byId('quick-results');container.replaceChildren();let n=0;
     for(const [items,kind,path] of [[characters,'ENTITY','characters.html'],[locations,'LOCATION','locations.html']]){
       for(const r of items){if(query&&![r.name,r.summary,r.universe].join(' ').toLowerCase().includes(query.toLowerCase()))continue;
-        const a=document.createElement('a');a.href=path+'?search='+encodeURIComponent(r.name);const title=document.createElement('span');title.textContent=r.name;const detail=document.createElement('em');detail.textContent=kind+' / '+r.universe;a.append(title,detail);container.append(a);n++;if(n>=8)return;}
+        const a=document.createElement('a');a.href=(kind==='ENTITY'&&r.id==='vulas')?'vulas.html':path+'?search='+encodeURIComponent(r.name);const title=document.createElement('span');title.textContent=r.name;const detail=document.createElement('em');detail.textContent=kind+' / '+r.universe;a.append(title,detail);container.append(a);n++;if(n>=8)return;}
     }
     if(!n){const p=document.createElement('p');p.textContent='No matching preview records.';container.append(p);}
   }
