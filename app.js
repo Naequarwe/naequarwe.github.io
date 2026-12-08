@@ -64,3 +64,56 @@
     const input=byId('directory-search');const filter=byId('universe-filter');const count=byId('directory-count');const empty=byId('directory-empty');
     const vals=[...new Set(items.map(i=>i.universe))].sort((a,b)=>a.localeCompare(b));
     for(const v of vals){const o=document.createElement('option');o.value=v;o.textContent=v;filter.appendChild(o);}
+    const params=new URLSearchParams(location.search);const query=params.get('search');if(query)input.value=query;
+    function render(){const q=input.value.trim().toLowerCase();const uni=filter.value;let shown=0;
+      for(const item of items){const match=(!uni||item.universe===uni)&&(!q||[item.name,item.summary,item.universe,item.type||'',item.related||''].join(' ').toLowerCase().includes(q));byId(item.id).hidden=!match;if(match)shown++;}
+      count.textContent=shown+' / '+items.length+' records';empty.hidden=shown!==0;
+    }
+    input.addEventListener('input',render);filter.addEventListener('change',render);render();
+  }
+  setupDirectory(page==='characters'?'character':page==='locations'?'location':null);
+
+  const searchBackdrop=byId('search-backdrop');
+  function openSearch(){if(!searchBackdrop)return;searchBackdrop.hidden=false;byId('global-search').value='';displayQuickResults('');byId('global-search').focus();}
+  function closeSearch(){if(searchBackdrop)searchBackdrop.hidden=true;}
+  document.querySelectorAll('[data-open-search]').forEach(el=>el.addEventListener('click',openSearch));
+  byId('search-close')?.addEventListener('click',closeSearch);
+  searchBackdrop?.addEventListener('click',e=>{if(e.target===searchBackdrop)closeSearch();});
+  function displayQuickResults(query){const container=byId('quick-results');container.replaceChildren();let n=0;
+    for(const [items,kind,path] of [[characters,'ENTITY','characters.html'],[locations,'LOCATION','locations.html']]){
+      for(const r of items){if(query&&![r.name,r.summary,r.universe].join(' ').toLowerCase().includes(query.toLowerCase()))continue;
+        const a=document.createElement('a');a.href=path+'?search='+encodeURIComponent(r.name);const title=document.createElement('span');title.textContent=r.name;const detail=document.createElement('em');detail.textContent=kind+' / '+r.universe;a.append(title,detail);container.append(a);n++;if(n>=8)return;}
+    }
+    if(!n){const p=document.createElement('p');p.textContent='No matching preview records.';container.append(p);}
+  }
+  byId('global-search')?.addEventListener('input',e=>displayQuickResults(e.target.value.trim()));
+  document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openSearch();}});
+
+  const terminal=byId('sys-terminal');const terminalBody=byId('terminal-body');const queue=[];let typing=false;
+  if(window.matchMedia('(max-width: 530px)').matches){terminal.classList.add('minimized');byId('terminal-minimize').setAttribute('aria-expanded','false');}
+  function log(text){queue.push(text);if(!typing)typeNext();}
+  function typeNext(){if(!queue.length){typing=false;return;}typing=true;const str=queue.shift();if(!terminalBody){typing=false;return;}
+    const line=document.createElement('div');line.className='code-line';const prefix=document.createElement('span');prefix.className='prompt';prefix.textContent='> ';const content=document.createElement('span');line.append(prefix,content);terminalBody.append(line);let i=0;
+    const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(reduced){content.textContent=str;terminalBody.scrollTop=terminalBody.scrollHeight;typeNext();return;}
+    const step=()=>{content.textContent=str.slice(0,++i);terminalBody.scrollTop=terminalBody.scrollHeight;if(i<str.length)setTimeout(step,14);else setTimeout(typeNext,160);};step();
+  }
+  byId('terminal-minimize')?.addEventListener('click',()=>{terminal.classList.toggle('minimized');const open=!terminal.classList.contains('minimized');byId('terminal-minimize').setAttribute('aria-expanded',String(open));});
+  byId('terminal-replay')?.addEventListener('click',()=>{safeStore.set('glitchspace.boot','');startBoot(true);});
+  const initialLog={home:['DASHBOARD READY...','CHARACTER + LOCATION INDEXES AVAILABLE...'],characters:['MOUNTING CHARACTER ARCHIVES...','ENTITY RECORDS READY FOR PREVIEW...'],locations:['MOUNTING LOCATION ARCHIVES...','GEOGRAPHIC RECORDS READY FOR PREVIEW...'],connections:['CONNECTION MATRIX MODULE NOT YET INSTALLED...'],restricted:['RESTRICTED FILES MODULE NOT YET INSTALLED...']};
+
+  const boot=byId('boot');let bootVersion=0;
+  function finishBoot(){bootVersion++;boot.hidden=true;safeStore.set('glitchspace.boot','yes');(initialLog[page]||initialLog.home).forEach(log);}
+  function startBoot(force=false){if(!boot)return;const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if((safeStore.get('glitchspace.boot')==='yes'&&!force)||reduced){finishBoot();return;}
+    boot.hidden=false;const content=byId('boot-lines');content.replaceChildren();const lines=['INITIALISING GLITCHSPACE.SYS...','MOUNTING ENTITY REGISTRY...','MOUNTING LOCATION ARCHIVES...','LOADING PXL NODE...','LINK ESTABLISHED...'];const version=++bootVersion;
+    const run=async()=>{for(const l of lines){if(version!==bootVersion)return;const d=document.createElement('div');content.append(d);for(let n=0;n<=l.length;n++){if(version!==bootVersion)return;d.textContent=l.slice(0,n);await new Promise(resolve=>setTimeout(resolve,19));}await new Promise(resolve=>setTimeout(resolve,180));}await new Promise(resolve=>setTimeout(resolve,280));if(version===bootVersion)finishBoot();};run();
+  }
+  byId('boot-skip')?.addEventListener('click',finishBoot);
+  startBoot();
+
+  const bubble=byId('pxl-bubble');
+  byId('pxl-toggle')?.addEventListener('click',()=>{bubble.hidden=!bubble.hidden;if(!bubble.hidden)log('PXL NODE RESPONDING...');});
+  byId('pxl-close')?.addEventListener('click',()=>bubble.hidden=true);
+  document.querySelectorAll('[data-placeholder]').forEach(el=>el.addEventListener('click',e=>{e.preventDefault();showModal('MODULE NOT YET BUILT','This interface has been reserved for a later development phase. The current prototype links only to real, available archive screens.',{tags:['PLANNED MODULE']});}));
+})();
