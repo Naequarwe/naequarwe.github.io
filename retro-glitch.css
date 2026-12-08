@@ -1,0 +1,125 @@
+/* GLITCHSPACE.SYS / CASE 001 — deliberately faithful to the original
+ * CSS/Glitch.css. Source keyframe slice geometry adapted from pixel clips
+ * into percentages so the effect works on smaller names and mobile headings.
+ * Red/green filled duplicates, strong displacement, 2-second cycles.
+ */
+:root{--retro-red:#ff073a;--retro-green:#39ff14;}
+/* All animations only target Vulas; original GlitchOut remains untouched. */
+#vulas .vulas-index-name,
+.vulas-featured-title,
+.vulas-body .v-title,
+.vulas-body .v-boot-title{
+  position:relative;isolation:isolate;
+  color:#0ffbf9;
+  text-shadow:1px 0 #eb2d68,-1px 0 #20b8d8,0 0 14px #2de2d344;
+}
+#vulas .vulas-index-name::before,#vulas .vulas-index-name::after,
+.vulas-featured-title::before,.vulas-featured-title::after,
+.vulas-body .v-title::before,.vulas-body .v-title::after,
+.vulas-body .v-boot-title::before,.vulas-body .v-boot-title::after{
+  content:attr(data-text);
+  position:absolute;
+  top:0;bottom:0;left:0;right:auto;width:100%;
+  overflow:hidden;white-space:nowrap;pointer-events:none;
+  color:#060811;
+  text-shadow:-1px 0 #263dfc;
+  display:block;opacity:1;z-index:2;
+  animation-timing-function:linear;
+  animation-iteration-count:infinite;
+  animation-direction:alternate-reverse;
+}
+#vulas .vulas-index-name::before,
+.vulas-featured-title::before,
+.vulas-body .v-title::before,
+.vulas-body .v-boot-title::before{
+  background:var(--retro-green);
+  left:-25px;
+  animation:gs-retro-glitch-green 2s infinite linear alternate-reverse;
+}
+#vulas .vulas-index-name::after,
+.vulas-featured-title::after,
+.vulas-body .v-title::after,
+.vulas-body .v-boot-title::after{
+  background:var(--retro-red);
+  left:50px;
+  animation:gs-retro-glitch-red 2s infinite linear alternate-reverse;
+}
+/* Keep the much larger old-style offset on large headings. */
+#vulas .vulas-index-name::before,.vulas-featured-title::before{left:-9px}
+#vulas .vulas-index-name::after,.vulas-featured-title::after{left:17px}
+#vulas .vulas-index-name{overflow:visible}
+.vulas-featured-title{display:inline-block;white-space:nowrap}
+.vulas-body .v-title{width:max-content;max-width:100%;animation:v-title-nudge 2s steps(1) infinite}
+.vulas-body .v-boot-title{display:block}
+.vulas-body .v-boot-title span{color:inherit}
+#vulas.vulas-index-card{animation-duration:2s}
+#vulas.vulas-index-card:hover .vulas-index-name::before,
+#vulas.vulas-index-card:focus-within .vulas-index-name::before{animation-duration:1.05s}
+#vulas.vulas-index-card:hover .vulas-index-name::after,
+#vulas.vulas-index-card:focus-within .vulas-index-name::after{animation-duration:1.05s}
+.vulas-body .v-signal-v::before{animation:gs-retro-glitch-green 2s infinite linear alternate-reverse;opacity:1;color:#061314;background:var(--retro-green);left:-13px;right:auto;width:100%;overflow:hidden;z-index:2}
+.vulas-body .v-signal-v::after{animation:gs-retro-glitch-red 2s infinite linear alternate-reverse;opacity:1;color:#060811;background:var(--retro-red);left:21px;right:auto;width:100%;overflow:hidden;z-index:2}
+@media(max-width:680px){
+  .vulas-body .v-title::before,.vulas-body .v-boot-title::before{left:-14px}
+  .vulas-body .v-title::after,.vulas-body .v-boot-title::after{left:22px}
+}
+@media(prefers-reduced-motion:reduce){
+  #vulas .vulas-index-name::before,#vulas .vulas-index-name::after,
+  .vulas-featured-title::before,.vulas-featured-title::after,
+  .vulas-body .v-title::before,.vulas-body .v-title::after,
+  .vulas-body .v-boot-title::before,.vulas-body .v-boot-title::after,
+  .vulas-body .v-signal-v::before,.vulas-body .v-signal-v::after{
+    animation:none!important;opacity:0!important;
+  }
+}
+.vulas-body.v-stable .v-title::before,.vulas-body.v-stable .v-title::after,
+.vulas-body.v-stable .v-boot-title::before,.vulas-body.v-stable .v-boot-title::after,
+.vulas-body.v-stable .v-signal-v::before,.vulas-body.v-stable .v-signal-v::after{
+  animation:none!important;opacity:0!important;
+}
+@keyframes gs-retro-glitch-red{
+  0%{clip-path:inset(42% 0 56% 0);transform:translate(0px,-2px)}
+  5%{clip-path:inset(12% 0 41% 0);transform:translate(-4px,0px)}
+  10%{clip-path:inset(48% 0 71% 0);transform:translate(8px,0px)}
+  15%{clip-path:inset(42% 0 27% 0);transform:translate(-7px,0px)}
+  20%{clip-path:inset(63% 0 73% 0);transform:translate(3px,-2px)}
+  25%{clip-path:inset(34% 0 45% 0);transform:translate(-5px,2px)}
+  30%{clip-path:inset(86% 0 27% 0);transform:translate(10px,0px)}
+  35%{clip-path:inset(20% 0 80% 0);transform:translate(-8px,0px)}
+  40%{clip-path:inset(26% 0 40% 0);transform:translate(6px,-2px)}
+  45%{clip-path:inset(25% 0 34% 0);transform:translate(-3px,0px)}
+  50%{clip-path:inset(57% 0 2% 0);transform:translate(0px,2px)}
+  55%{clip-path:inset(5% 0 54% 0);transform:translate(-4px,0px)}
+  60%{clip-path:inset(82% 0 69% 0);transform:translate(8px,-2px)}
+  65%{clip-path:inset(54% 0 73% 0);transform:translate(-7px,0px)}
+  70%{clip-path:inset(28% 0 1% 0);transform:translate(3px,0px)}
+  75%{clip-path:inset(45% 0 31% 0);transform:translate(-5px,2px)}
+  80%{clip-path:inset(23% 0 15% 0);transform:translate(10px,-2px)}
+  85%{clip-path:inset(54% 0 16% 0);transform:translate(-8px,0px)}
+  90%{clip-path:inset(45% 0 53% 0);transform:translate(6px,0px)}
+  95%{clip-path:inset(37% 0 80% 0);transform:translate(-3px,0px)}
+  100%{clip-path:inset(4% 0 9% 0);transform:translate(0px,-2px)}
+}
+@keyframes gs-retro-glitch-green{
+  0%{clip-path:inset(65% 0 0% 0);transform:translate(0px,-2px)}
+  5%{clip-path:inset(52% 0 26% 0);transform:translate(-4px,0px)}
+  10%{clip-path:inset(79% 0 15% 0);transform:translate(8px,0px)}
+  15%{clip-path:inset(75% 0 95% 0);transform:translate(-7px,0px)}
+  20%{clip-path:inset(67% 0 39% 0);transform:translate(3px,-2px)}
+  25%{clip-path:inset(14% 0 21% 0);transform:translate(-5px,2px)}
+  30%{clip-path:inset(1% 0 34% 0);transform:translate(10px,0px)}
+  35%{clip-path:inset(86% 0 70% 0);transform:translate(-8px,0px)}
+  40%{clip-path:inset(23% 0 2% 0);transform:translate(6px,-2px)}
+  45%{clip-path:inset(85% 0 28% 0);transform:translate(-3px,0px)}
+  50%{clip-path:inset(71% 0 25% 0);transform:translate(0px,2px)}
+  55%{clip-path:inset(2% 0 52% 0);transform:translate(-4px,0px)}
+  60%{clip-path:inset(30% 0 84% 0);transform:translate(8px,-2px)}
+  65%{clip-path:inset(59% 0 50% 0);transform:translate(-7px,0px)}
+  70%{clip-path:inset(41% 0 38% 0);transform:translate(3px,0px)}
+  75%{clip-path:inset(2% 0 18% 0);transform:translate(-5px,2px)}
+  80%{clip-path:inset(47% 0 27% 0);transform:translate(10px,-2px)}
+  85%{clip-path:inset(3% 0 73% 0);transform:translate(-8px,0px)}
+  90%{clip-path:inset(26% 0 45% 0);transform:translate(6px,0px)}
+  95%{clip-path:inset(42% 0 3% 0);transform:translate(-3px,0px)}
+  100%{clip-path:inset(38% 0 51% 0);transform:translate(0px,-2px)}
+}
