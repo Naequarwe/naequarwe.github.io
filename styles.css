@@ -226,3 +226,21 @@ h1 .subword{color:var(--magenta)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 /* Compact primary navigation: the Location tab remains visible at phone widths. */
 @media(max-width:530px){.nav-link{padding:8px 7px;font-size:10px;gap:5px}.nav-icon{font-size:14px;width:13px}}
+
+
+/* Short, page-specific archive access animation (the first visit keeps the full boot). */
+.page-entry{position:fixed;inset:0;z-index:95;display:grid;place-items:center;padding:20px;background:#050911dd;backdrop-filter:blur(6px)}
+.page-entry[hidden]{display:none}
+.page-entry-card{position:relative;width:min(550px,100%);overflow:hidden;padding:25px 27px;background:linear-gradient(132deg,#111b27,#10131f 75%);border:1px solid #50858d;border-top:2px solid var(--magenta);box-shadow:0 20px 60px #000a,0 0 32px #33cdc425;animation:page-entry-open .28s ease-out both}
+.page-entry-card::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:.19;background:repeating-linear-gradient(transparent 0 3px,#69f2ec16 4px 5px)}
+.entry-top,.entry-foot{position:relative;display:flex;justify-content:space-between;align-items:center;gap:14px;font:10px var(--mono);letter-spacing:.04em;color:#7eb7ba}
+.entry-top{padding-bottom:15px;border-bottom:1px solid #274650}.entry-indicator{color:var(--green);white-space:nowrap}
+.entry-overline{position:relative;font:10px var(--mono);color:var(--magenta);letter-spacing:.19em;margin-top:23px}
+.page-entry-card h2{position:relative;margin:9px 0 15px;font:700 clamp(21px,4.7vw,30px) var(--mono);letter-spacing:.045em;color:#eefcfc;line-height:1.3;overflow-wrap:anywhere}
+.entry-code{position:relative;min-height:61px;color:var(--cyan);font:11px/1.8 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.entry-code div::before{content:'> ';color:var(--magenta)}
+.entry-progress{height:3px;background:#26424e;overflow:hidden;margin:14px 0 16px}.entry-progress span{display:block;width:100%;height:100%;transform-origin:left;background:linear-gradient(90deg,var(--red),var(--magenta),var(--cyan));box-shadow:0 0 8px var(--cyan);animation:entry-progress-fill 1.5s linear both}
+.entry-foot button{background:transparent;color:#c7e9e7;border:1px solid #43717a;border-radius:4px;padding:7px 10px;font:10px var(--mono);white-space:nowrap}.entry-foot button:hover{border-color:var(--cyan)}
+@keyframes page-entry-open{from{opacity:0;transform:translateY(22px) scale(.975)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes entry-progress-fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(max-width:530px){.page-entry{padding:14px}.page-entry-card{padding:19px}.entry-top{font-size:9px}.entry-indicator{font-size:8px}.entry-code{font-size:10px}.entry-foot{font-size:9px}}

@@ -102,10 +102,52 @@
   byId('terminal-replay')?.addEventListener('click',()=>{safeStore.set('glitchspace.boot','');startBoot(true);});
   const initialLog={home:['DASHBOARD READY...','CHARACTER + LOCATION INDEXES AVAILABLE...'],characters:['MOUNTING CHARACTER ARCHIVES...','ENTITY RECORDS READY FOR PREVIEW...'],locations:['MOUNTING LOCATION ARCHIVES...','GEOGRAPHIC RECORDS READY FOR PREVIEW...'],connections:['CONNECTION MATRIX MODULE NOT YET INSTALLED...'],restricted:['RESTRICTED FILES MODULE NOT YET INSTALLED...']};
 
+  const entry=byId('page-entry');
+  const entryConfig={
+    home:{title:'OVERVIEW',path:'/ARCHIVE/OVERVIEW',command:'LOAD DASHBOARD',check:'VERIFY ARCHIVE INDEX'},
+    characters:{title:'CHARACTER ARCHIVES',path:'/ARCHIVE/CHARACTERS',command:'OPEN ENTITY REGISTRY',check:'VERIFY ENTITY RECORDS'},
+    locations:{title:'LOCATION ARCHIVES',path:'/ARCHIVE/LOCATIONS',command:'OPEN LOCATION REGISTRY',check:'VERIFY LOCATION RECORDS'},
+    connections:{title:'CONNECTION MATRIX',path:'/ARCHIVE/CONNECTIONS',command:'OPEN MATRIX INTERFACE',check:'CHECK MODULE AVAILABILITY'},
+    restricted:{title:'RESTRICTED FILES',path:'/ARCHIVE/RESTRICTED',command:'REQUEST FILE ACCESS',check:'CHECK MODULE AVAILABILITY'}
+  };
+  let entryVersion=0;
+  function finishEntry(){
+    entryVersion++;
+    if(entry)entry.hidden=true;
+    (initialLog[page]||initialLog.home).forEach(log);
+  }
+  function startEntry(){
+    if(!entry||window.matchMedia('(prefers-reduced-motion: reduce)').matches){finishEntry();return;}
+    const config=entryConfig[page]||entryConfig.home;
+    byId('entry-title').textContent=config.title;
+    byId('entry-path').textContent=config.path;
+    const lines=byId('entry-code');lines.replaceChildren();
+    entry.hidden=false;
+    const version=++entryVersion;
+    const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+    const run=async()=>{
+      for(const command of [config.command+'...',config.check+'...']){
+        if(version!==entryVersion)return;
+        const line=document.createElement('div');lines.append(line);
+        for(let i=1;i<=command.length;i++){
+          if(version!==entryVersion)return;
+          line.textContent=command.slice(0,i);
+          await sleep(14);
+        }
+        await sleep(140);
+      }
+      await sleep(170);
+      if(version===entryVersion)finishEntry();
+    };
+    run();
+  }
+  byId('entry-skip')?.addEventListener('click',finishEntry);
+
   const boot=byId('boot');let bootVersion=0;
-  function finishBoot(){bootVersion++;boot.hidden=true;safeStore.set('glitchspace.boot','yes');(initialLog[page]||initialLog.home).forEach(log);}
-  function startBoot(force=false){if(!boot)return;const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if((safeStore.get('glitchspace.boot')==='yes'&&!force)||reduced){finishBoot();return;}
+  function finishBoot(){bootVersion++;if(boot)boot.hidden=true;safeStore.set('glitchspace.boot','yes');(initialLog[page]||initialLog.home).forEach(log);}
+  function startBoot(force=false){if(!boot)return startEntry();const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(safeStore.get('glitchspace.boot')==='yes'&&!force){startEntry();return;}
+    if(reduced){finishBoot();return;}
     boot.hidden=false;const content=byId('boot-lines');content.replaceChildren();const lines=['INITIALISING GLITCHSPACE.SYS...','MOUNTING ENTITY REGISTRY...','MOUNTING LOCATION ARCHIVES...','LOADING PXL NODE...','LINK ESTABLISHED...'];const version=++bootVersion;
     const run=async()=>{for(const l of lines){if(version!==bootVersion)return;const d=document.createElement('div');content.append(d);for(let n=0;n<=l.length;n++){if(version!==bootVersion)return;d.textContent=l.slice(0,n);await new Promise(resolve=>setTimeout(resolve,19));}await new Promise(resolve=>setTimeout(resolve,180));}await new Promise(resolve=>setTimeout(resolve,280));if(version===bootVersion)finishBoot();};run();
   }
