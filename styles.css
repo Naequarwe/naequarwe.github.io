@@ -244,3 +244,21 @@ h1 .subword{color:var(--magenta)}
 @keyframes page-entry-open{from{opacity:0;transform:translateY(22px) scale(.975)}to{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes entry-progress-fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media(max-width:530px){.page-entry{padding:14px}.page-entry-card{padding:19px}.entry-top{font-size:9px}.entry-indicator{font-size:8px}.entry-code{font-size:10px}.entry-foot{font-size:9px}}
+
+/* Entity 001: isolated chromatic interference; other records remain unaffected. */
+#vulas.vulas-index-card{isolation:isolate;border-color:#99506d;background:linear-gradient(135deg,#291827,#141827);box-shadow:inset 0 0 24px #be3c7026;animation:v-index-frame 9s steps(1) infinite}
+#vulas.vulas-index-card::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 5px,#d55d9a18 6px 7px);opacity:.35;animation:v-index-scan 8s linear infinite}
+#vulas.vulas-index-card::after{content:"001 // FAULT";font:900 26px var(--mono);position:absolute;bottom:1px;right:7px;color:#e7509422;z-index:0;animation:v-index-fault 8s steps(1) infinite;pointer-events:none}
+#vulas.vulas-index-card>*{position:relative;z-index:1}
+#vulas .vulas-index-name{position:relative;color:#f8d8eb;isolation:isolate}
+#vulas .vulas-index-name::before,#vulas .vulas-index-name::after{content:attr(data-text);position:absolute;inset:0;opacity:0;pointer-events:none;z-index:-1}
+#vulas .vulas-index-name::before{color:#42ebeb;animation:v-index-slice 5.5s steps(1) infinite}
+#vulas .vulas-index-name::after{color:#fa477e;animation:v-index-slice 6.9s 1.1s steps(1) infinite}
+#vulas.vulas-index-card:hover,#vulas.vulas-index-card:focus-within{border-color:#eb8abc;box-shadow:inset 0 0 26px #b042712c,0 0 18px #e24b9836}
+#vulas.vulas-index-card:hover .vulas-index-name::before,#vulas.vulas-index-card:focus-within .vulas-index-name::before{animation-duration:1.8s}
+#vulas.vulas-index-card:hover .vulas-index-name::after,#vulas.vulas-index-card:focus-within .vulas-index-name::after{animation-duration:2.3s}
+@keyframes v-index-frame{0%,87%,91%,100%{border-color:#99506d}88%,90%{border-color:#27d7d1}89%{border-color:#e95b98}}
+@keyframes v-index-scan{to{background-position:0 86px}}
+@keyframes v-index-fault{0%,86%,91%,100%{transform:none}87%{transform:translate(-6px,2px)}88%{transform:translate(5px,-2px)}89%{transform:translate(-2px,1px)}}
+@keyframes v-index-slice{0%,77%,83%,100%{opacity:0;clip-path:none;transform:none}78%{opacity:.95;transform:translate(-6px,1px);clip-path:inset(10% 0 50% 0)}79%{opacity:.85;transform:translate(5px,-1px);clip-path:inset(52% 0 22% 0)}80%,82%{opacity:.65;transform:translate(-4px);clip-path:inset(80% 0 0 0)}}
+@media(prefers-reduced-motion:reduce){#vulas.vulas-index-card,#vulas.vulas-index-card::before,#vulas.vulas-index-card::after,#vulas .vulas-index-name::before,#vulas .vulas-index-name::after{animation:none!important}}

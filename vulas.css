@@ -65,3 +65,29 @@
 @media(max-width:900px){.v-hero{grid-template-columns:1fr}.v-signal{min-height:240px}.v-signal-ring{width:190px}.v-signal-ring.r2{width:125px}.v-signal-v{font-size:95px}}
 @media(max-width:680px){.v-frame{padding:0 14px 24px}.v-top{min-height:65px}.v-brand{font-size:13px}.v-top-status{display:none}.v-columns{grid-template-columns:1fr}.v-variant-grid{grid-template-columns:1fr}.v-intro{padding:27px 20px}.v-status-strip{font-size:9px}.v-panel{padding:17px}.v-hero{min-height:0}.v-signal{min-height:190px}.v-log{padding:14px}.v-boot-box{padding:19px}.v-boot-lines{min-height:145px;font-size:10px}}
 @media(prefers-reduced-motion:reduce){.vulas-body *, .vulas-body *::before,.vulas-body *::after{animation:none!important;transition:none!important}}
+
+/* Heavier Vulas-only bursts: visible interference without obscuring source text. */
+.v-hero,.v-boot-box{isolation:isolate}
+.v-hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;background:repeating-linear-gradient(0deg,transparent 0 5px,#58e2e322 6px 8px),linear-gradient(90deg,transparent 0 30%,#ea408927 32%,transparent 35%);animation:v-screen-fault 9s steps(1) infinite}
+.v-hero .v-intro,.v-hero .v-signal{z-index:2}
+.v-title{animation:v-title-nudge 4.2s steps(1) infinite}
+.v-title::before{animation:v-severe-split 3.6s steps(1) infinite}
+.v-title::after{animation:v-severe-split 4.6s 1s steps(1) infinite}
+.v-signal-v::before{animation:v-severe-split 4.1s steps(1) infinite}
+.v-signal-v::after{content:attr(data-text);position:absolute;inset:0;opacity:0;color:#f03c8a;pointer-events:none;animation:v-severe-split 5s 1.1s steps(1) infinite}
+.v-signal-fault{position:absolute;inset:18px;pointer-events:none;opacity:0;background:linear-gradient(transparent 21%,#ef438f50 22%,transparent 24%,transparent 53%,#4ce3e43d 54%,transparent 56%);animation:v-screen-fault 6.6s steps(1) infinite}
+.v-boot-title{position:relative;isolation:isolate}
+.v-boot-title::before,.v-boot-title::after{content:attr(data-text);position:absolute;inset:0;opacity:0;z-index:-1;pointer-events:none}
+.v-boot-title::before{color:#5cf8ec;animation:v-severe-split 2.3s steps(1) infinite}
+.v-boot-title::after{color:#ef3f84;animation:v-severe-split 2.9s .9s steps(1) infinite}
+.v-boot-static{position:absolute;inset:0;z-index:0;opacity:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 3px,#fe76b62c 4px 6px);animation:v-static 3.2s steps(1) infinite}
+.v-boot-header,.v-boot-mark,.v-boot-overline,.v-boot-title,.v-boot-lines,.v-boot-progress,.v-boot-footer{position:relative;z-index:1}
+.v-burst .v-hero::before,.v-burst .v-boot-static{animation:none;opacity:.52}
+.v-burst .v-title,.v-burst .v-boot-title{transform:translate(2px,-1px)}
+.v-stable *, .v-stable *::before,.v-stable *::after{animation:none!important;transition:none!important}
+.v-stable .v-hero::before,.v-stable .v-boot-static,.v-stable .v-signal-fault{opacity:0!important}
+#v-stabilise[aria-pressed="true"]{background:#133530;border-color:#35cda8;color:#9decd9}
+@keyframes v-severe-split{0%,76%,82%,93%,100%{opacity:0;transform:none;clip-path:none}77%{opacity:.9;transform:translate(-9px,1px);clip-path:inset(0 0 62% 0)}78%{opacity:.9;transform:translate(8px,-1px);clip-path:inset(44% 0 24% 0)}79%,81%{opacity:.75;transform:translate(-5px,1px);clip-path:inset(77% 0 0 0)}94%{opacity:.65;transform:translate(4px);clip-path:inset(23% 0 54% 0)}95%{opacity:0}}
+@keyframes v-screen-fault{0%,83%,88%,100%{opacity:0;transform:none}84%{opacity:.55;transform:translateX(-5px)}85%{opacity:.32;transform:translateX(6px)}86%,87%{opacity:.2;transform:none}}
+@keyframes v-static{0%,84%,89%,100%{opacity:0;transform:none}85%{opacity:.65;transform:translateY(6px)}86%{opacity:.35;transform:translateY(-6px)}87%,88%{opacity:.2;transform:none}}
+@media(prefers-reduced-motion:reduce){.vulas-body *, .vulas-body *::before,.vulas-body *::after{animation:none!important;transition:none!important}.v-hero::before,.v-boot-static,.v-signal-fault{opacity:0!important}}

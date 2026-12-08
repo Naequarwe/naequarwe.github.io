@@ -47,8 +47,9 @@
 
   function makeCard(item,kind) {
     const article=document.createElement('article');article.className='dossier-card';article.id=item.id;
+    if(kind==='character'&&item.id==='vulas')article.classList.add('vulas-index-card');
     const id=document.createElement('div');id.className='file-id';id.textContent=(kind==='character'?'ENTITY':'LOCATION')+' // '+item.id.toUpperCase();article.append(id);
-    const name=document.createElement('h3');name.textContent=item.name;article.append(name);
+    const name=document.createElement('h3');name.textContent=item.name;if(kind==='character'&&item.id==='vulas'){name.classList.add('vulas-index-name');name.dataset.text=item.name;}article.append(name);
     const affiliation=document.createElement('span');affiliation.className='tiny';affiliation.textContent=item.universe+(item.type?' • '+item.type:'');article.append(affiliation);
     const desc=document.createElement('p');desc.textContent=item.summary;article.append(desc);
     const foot=document.createElement('div');foot.className='card-foot';

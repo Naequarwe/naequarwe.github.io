@@ -24,10 +24,10 @@
       <h1 id="v-title" class="v-title" data-text="VULAS PARK">VULAS PARK</h1>
       <p class="v-subtitle">The archive has located an early case study containing incompatible classifications and incomplete identity information. Only verified source fragments are displayed as readable text.</p>
       <div class="v-tags"><span>SUBJECT 001</span><span>FIRSTBORN VAMPIRE // LEGACY CLAIM</span><span class="v-warning">MULTIPLE INCARNATIONS</span></div>
-      <div class="v-actions"><button id="v-replay" type="button" class="v-primary">↻ REOPEN TERMINAL</button><a href="Case%20studies/Cases/Vulas_Park.html" class="v-outline">VIEW ORIGINAL CASE ↗</a></div>
+      <div class="v-actions"><button id="v-replay" type="button" class="v-primary">↻ REOPEN TERMINAL</button><button id="v-stabilise" type="button" class="v-outline" aria-pressed="false" title="Disable extra visual interference">STABILISE SIGNAL</button><a href="Case%20studies/Cases/Vulas_Park.html" class="v-outline">VIEW ORIGINAL CASE ↗</a></div>
     </div>
     <div class="v-signal" aria-label="Abstract corrupted entity signal">
-      <div class="v-signal-ring r1"></div><div class="v-signal-ring r2"></div>
+      <div class="v-signal-ring r1"></div><div class="v-signal-ring r2"></div><div class="v-signal-fault" aria-hidden="true"></div>
       <span class="v-signal-v" aria-hidden="true" data-text="V">V</span>
       <div class="v-float-data left" aria-hidden="true" data-corrupt data-length="11">ЖヲΞサЯヰ</div>
       <div class="v-float-data right" aria-hidden="true" data-corrupt data-length="9">ヌΨФテШ</div>
@@ -90,10 +90,11 @@
 </div>
 <div class="v-boot" id="v-boot" hidden role="dialog" aria-modal="true" aria-label="Vulas Park case terminal opening">
   <div class="v-boot-box">
+    <div class="v-boot-static" aria-hidden="true"></div>
     <div class="v-boot-header"><span>GLITCHSPACE.SYS / ISOLATED SESSION</span><span>ENTITY 001</span></div>
     <div class="v-boot-mark" aria-hidden="true">⟐</div>
     <p class="v-boot-overline">RECOVERING LEGACY DOSSIER</p>
-    <h2>VULAS <span>PARK</span></h2>
+    <h2 class="v-boot-title" data-text="VULAS PARK">VULAS <span>PARK</span></h2>
     <div id="v-boot-lines" class="v-boot-lines" aria-live="off"></div>
     <div class="v-boot-progress"><span></span></div>
     <div class="v-boot-footer"><span>CHARACTER SET: <b>UNRECOGNISED</b></span><button id="v-boot-skip" type="button">SKIP ACCESS SEQUENCE ↗</button></div>
